@@ -68,6 +68,10 @@ There are two major types of ciphers:
 1. Symmetric Key Ciphers: They utilize a single key commonly referred as "Secret Key" in order to encrypt plain text. The same key is required for decryption too. Common example of Symmetric Key Cipher is that of AES (Advanced Encryption Standard) which was designed to protect government classified information.
 2. Asymmetric cryptography: Also known as public key cryptography, uses two different but mathematically linked keys, one public and one private. The public key can be shared with everyone, whereas the private key must be kept secret. Both these keys can be used to encrypt and then you have the utilize the other key for decryption. The most common algorithm of this type is RSA.
 
+## Design
+
+
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
@@ -81,4 +85,3 @@ There are two major types of ciphers:
 [Cryptographic hash function - Wikipedia](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
 
 [Encryption - Search Security](https://searchsecurity.techtarget.com/definition/encryption)
-
