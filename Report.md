@@ -35,6 +35,39 @@ In order to solve this problem we make use an automated function provided by the
 
 In the current age of technical advancements the most valuable resource is digital data. It is due to this fact that it is very important to ensure the integrity of this digital data. Integrity is the quality of digital data which means that it has not lost its true form. The process used to verify the integrity of a file is know as file verification. The most common form of file verification consists of utilizing hashing functions.
 
+Attackers aim to compromise other peoples data in order to get their desired outcome. There are 3 basic types of attackers.
+
+1. Who do it for fun
+2. Who do it to gain financial advantage
+3. Who do it to impact society
+
+Our goal is to be able to identify if they altered the data or not.
+
+### Hashing
+
+A hash function is a function which maps data of arbitrary size to that of a fixed size. This data of fixed size is known as a Hash. The process of converting data into hash is known as hashing. The hashing function always generates the same hash for every instance of same data provided to it.
+
+An ideal cryptographic hash function has five main properties:
+
+1. It is [deterministic](https://en.wikipedia.org/wiki/Deterministic_algorithm) so the same message always results in the same hash
+2. It is quick to compute the hash value for any given message
+3. It is [infeasible](https://en.wikipedia.org/wiki/Computational_complexity_theory#Intractability) to generate a message from its hash value except by trying all possible messages
+4. A small change to a message should change the hash value so  extensively that the new hash value appears uncorrelated with the old  hash value
+5. It is [infeasible](https://en.wikipedia.org/wiki/Computational_complexity_theory#Intractability) to find two different messages with the same hash value
+
+### Encryption
+
+Encryption is the method by which plain text or any other type of data is  converted from a readable form to an encoded version that can only be  decoded by another entity if they have access to a decryption key.  Encryption is one of the most important methods for providing data  security, especially for end-to-end protection of data transmitted  across networks.
+
+This process is done by utilizing one or more keys and then passing these and the data to encrypt to an encrypting algorithm, known as ciphers, which in turn will give us with encrypted data also known as cipher text.
+
+In order to read this cipher text we now have to reverse encryption, which is also known as decryption. In order to successfully perform decryption we need both the cipher text and the key utilized.
+
+There are two major types of ciphers:
+
+1. Symmetric Key Ciphers: They utilize a single key commonly referred as "Secret Key" in order to encrypt plain text. The same key is required for decryption too. Common example of Symmetric Key Cipher is that of AES (Advanced Encryption Standard) which was designed to protect government classified information.
+2. Asymmetric cryptography: Also known as public key cryptography, uses two different but mathematically linked keys, one public and one private. The public key can be shared with everyone, whereas the private key must be kept secret. Both these keys can be used to encrypt and then you have the utilize the other key for decryption. The most common algorithm of this type is RSA.
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
@@ -44,3 +77,8 @@ In the current age of technical advancements the most valuable resource is digit
 [MD5 Hash Generator](https://passwordsgenerator.net/md5-hash-generator/)
 
 [JSON Introduction - W3Schools](https://www.w3schools.com/js/js_json_intro.asp)
+
+[Cryptographic hash function - Wikipedia](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
+
+[Encryption - Search Security](https://searchsecurity.techtarget.com/definition/encryption)
+
