@@ -72,6 +72,14 @@ There are two major types of ciphers:
 
 This project is designed such that it can easily provide the facility of file verification on all major operating systems. The base functionality is taking the hash of all the files inside a directory recursively and then storing them inside a JSON file and then later using this file to check the integrity of the files.
 
+The base generation can be split into two use cases which are explained below.
+
+### Hash Generation
+
+The first use case is to generate the hashes of all the files inside a directory and then save these into a JSON file so that we can verify the integrity of these files later.
+
+![Base Flow](./Base Flow.png) 
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
