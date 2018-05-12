@@ -78,7 +78,13 @@ The base generation can be split into two use cases which are explained below.
 
 The first use case is to generate the hashes of all the files inside a directory and then save these into a JSON file so that we can verify the integrity of these files later.
 
-![Base Flow](baseFlow.png) 
+![Base Flow Generate](baseFlow.png)
+
+### Hash Verification
+
+The second use case is to take the hash of all the files inside the directory again and compare them all to the hashes previously stored inside the JSON to verify file integrity. The result will tell if the files are OK or damaged.
+
+![Base Flow Verify](baseFlow2.png) 
 
 ## References
 
