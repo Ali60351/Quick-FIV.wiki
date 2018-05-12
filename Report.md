@@ -70,7 +70,7 @@ There are two major types of ciphers:
 
 ## Design
 
-This project is designed such that it can easily provide the facility of file verification on all major operating systems. 
+This project is designed such that it can easily provide the facility of file verification on all major operating systems. The base functionality is taking the hash of all the files inside a directory recursively and then storing them inside a JSON file and then later using this file to check the integrity of the files.
 
 ## References
 
