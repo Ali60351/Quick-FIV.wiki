@@ -146,9 +146,9 @@ The home page consists of a `Select` button and a table which is used to display
 
 ![UI1](UI1.png)
 
-After we have selected a directory and application completes its processing the table gets populated and the a notification telling the user that the operation is completed is shown.![UI3](UI3.png)
+After we have selected a directory and application completes its processing the table gets populated and the a notification telling the user that the operation is completed is shown.![UI3](UI2.png)
 
-![UI2](UI2.png)
+![UI2](UI3.png)
 
 ## References
 
