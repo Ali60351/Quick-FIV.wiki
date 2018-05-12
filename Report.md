@@ -86,7 +86,21 @@ The first use case is to generate the hashes of all the files inside a directory
 
 The second use case is to take the hash of all the files inside the directory again and compare them all to the hashes previously stored inside the JSON to verify file integrity. The result will tell if the files are OK or damaged.
 
-![Base Flow Verify](baseFlow2.png) 
+![Base Flow Verify](baseFlow2.png)
+
+###  Secret Key Mode
+
+This mode expands on the base functionality of the application and encrypts the JSON File produced in the end so that it cannot be altered by an attacker.
+
+#### Hash Generation
+
+The first use case in this mode is that we store hashes of all the files in a directory so that we can later use it to verify the integrity of the files while also making sure that no one is able to alter the contents of the JSON File. This is achieved by encrypting the JSON File.
+
+![secretFlow](secretFlow.png)
+
+#### Hash Verification
+
+The second use case in this mode is to verify the integrity of all the files in the directory use the previously generated Encrypted JSON File. To do this we first we have to decrypt the JSON File and then compare all the hashes.![secretFlow2](secretFlow2.png)
 
 ## References
 
