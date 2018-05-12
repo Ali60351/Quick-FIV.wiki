@@ -156,7 +156,7 @@ The settings page is where the user can select different modes and algorithms an
 
 ![UI4](UI4.png)
 
-### Base Functionality
+### Base Functionality (Unsecure Mode)
 
 The basic functionality is split into two parts as told previously. Before a task can be classified we have to wait for the user to select a directory after he presses the `select` button. Then this selected directory is analyzed if it contains a file named `QuickFIV.json` or not. If the file exists then we enter the `Hash Verification` mode and `Hash Generation` mode otherwise.
 
@@ -182,7 +182,102 @@ Since our directory only contained a single file we only have a single object in
 
 #### Hash Verification
 
-If we select the same directory again the application will assume that we want to verify the files present in the directory since it now contains a file named `QuickFIV.json`.
+If we select the same directory again the application will assume that we want to verify the files present in the directory since it now contains a file named `QuickFIV.json`. Now just like the other mode this mode will also utilize `hash-files` and `Node File System Module` and gather the hashes of the files inside the directory. Now it will compare this computed hash to the ones stored in the `QuickFIV.json` and tell if they are same or not.
+
+### Secret Key Mode
+
+This mode builds upon the base functionality and provides the facility to encrypt the `QuickFIV.json` so that no one is able to successfully change the hashes unless he knows of the secret key used. The `QuickFIV.json` is very likely to get destroyed if altered. A slight UI change is also made when this mode is activated.
+
+![1526146783061](UI5.png)
+
+Now we have a new text input which the user will use to input the secret key. The user is required to input the secret key before he selects the directory.
+
+#### Hash Generation
+
+After following the base procedure defined inside the Base Functionality (Unsecure Mode) the application will utilize the [crypto-js module](https://www.npmjs.com/package/crypto-js) and import AES algorithm from it. Then using this AES algorithm and the secret key provided inside the UI, the `QuickFIV.json` will be encrypted and look like this when opened in a text editor.
+
+ ```
+U2FsdGVkX1/KKtPKP4PPtdeJ0/S4vlEJFx6Apwj7N9B4x+KVqf+Tp0Bk6sFlgfve0AKs/JOeyOcTfXVml737+wIh8EPbTxcGc7zYu8emZ+XKnmDB69gGO5gGVYi9FTwb/38B5JGBuJze6tWUMc5yfD0PIPc0OZxydAHElGcLsrs=
+ ```
+
+#### Hash Verification
+
+In addition to the unsecured mode the user now has to provide the application with a secret key in order to first decrypt the `QuickFIV.json` and then if the secret key entered is correct the usual verification will be carried out. If the key is incorrect an error message will be displayed.
+
+![1526147275382](UI6.png)
+
+We get this error because if we use an incorrect key the data is transformed into something else instead of the original JSON content.
+
+### Public Key Pair Generation
+
+Before we dive into the public key modes we first need public key pairs. For this we can just simply click the `Generate Public Key Pair` button inside the `Settings` Page of the application. Clicking the button will ask the user to input the directory where he wants to save the public and private keys. After the location to save is confirmed the application will utilize [Node RSA module](https://www.npmjs.com/package/node-rsa) and generate 512 bit keys.
+
+### Single Public Key Mode
+
+Like the `Secret Key Mode` this mode also builds upon the `Unsecured Mode` but it provides additional features as compared to `Secret Key Mode`. It encrypts the data so that it cannot be edited but it also lets the user identify who generated the `QuickFIV.json` which is now encrypted.
+
+#### Hash Generation
+
+In this case lets say Alice wants to send data to Bob and facilitate Bob in file verification. To achieve this task Alice will supply the application with her Private Key. The application will use Node RSA and the private key and encrypt the `QuickFIV.json`. Now after the encryption the contents of `QuickFIV.json` are no longer readable.
+
+```
+3431 3333 2035 6636 3120 6562 6666 2063
+3063 6420 6563 6537 2066 3431 3420 3362
+3561 2031 3064 660a 6534 3565 2066 3938
+3520 3264 3535 2039 6238 6320 6434 3161
+2037 6564 6220 6139 3266 2066 6136 650a
+3030 3036 2066 3362 6620 3136 3035 2066
+3733 6220 3935 3031 2034 3734 3320 3930
+3834 2063 3837 660a 6532 3330 2032 3830
+6420 3936 3766 2061 6565 6120 3664 6665
+2064 6631 6420 6232 3431 2031 3930 330a
+6338 6432 2033 3437 3220 3534 3636 2065
+3665 3620 6438 6234 2037 6431 6620 6462
+3937 2035 6463 330a 3165 3766 2030 3466
+6120 6437 6162 2066 3930 3320 6238 3363
+2034 6362 6220 3830 6365 2034 3739 360a
+3139 6164 2064 6236 6620 3736 6530 2038
+6336 6320 6462 3431 2062 3730 6120 6232
+6665 2038 6235 390a 3139 3365 2063 6264
+3320 3963 3939 2035 3764 3020 6165 3239
+2037 6534 6120 3035 3632 2063 3235 350a
+3236 6366 2032 6562 3220 3739 3866 2034
+6535 6220 3030 3234 2065 3866 3320 3766
+3466 2031 3439 360a 3933 6231 2031 6533
+3720 6330 3261 2062 3964 3520 6230 3862
+2035 3665 3920 6161 3833 2064 3231 310a
+6630 3266 2063 6435 6420 6535 6233 2037
+3162 3920 6632 6539 2065 3063 6320 3634
+3537 2036 3866 630a 6562 3634 2037 6132
+3220 3030 3636 2038 3637 3520 3637 3738
+2063 6338 6420 6139 3364 2030 3163 630a
+3836 6231 2038 6438 3520 6431 3362 2065
+6339 6520 6364 3430 2063 3038 6120 3933
+3636 2034 3130 340a 6266 3934 2038 3265
+3420 6162 6237 2063 3637 6320 3665 6437
+2035 3230 6320 6338 3832 2032 3832 660a
+6134 6539 2030 3133 3720 3235 3163 2031
+3237 6320 3534 6231 2066 6362 3420 3865
+3963 2033 3438 360a 3430 6632 2039 3862
+6420 3265 6232 2066 3337 6420 3862 3532
+2033 3431 3320 3665 3565 2031 6566 650a
+3431 3332 2032 3030 3320 6531 6564 2035
+3765 3020 3864 3132 2035 6134 6620 6635
+3735 2066 3830 660a 6336 6537 2066 3536
+3720 6131 3031 2063 3733 6120 6537 6339
+2065 3338 6520 6632 6335 2033 6430 640a
+3236 6135 2061 6265 6320 3932 3136 2039
+6631 3720 3632 3062 2063 3838 3720 3938
+3262 2036 6135 370a 6463 3935 2031 6461
+6420 3731 3363 2062 6263 6420 6632 3431
+2031 6335 3720 3866 3636 2037 6262 610a
+```
+
+#### Hash Verification
+
+Now after Bob has received the data and the encrypted `QuickFIV.json`, in order to verify his files he need to supply the application with Public Key of Alice. After that the application will use Node RSA to decrypt the file against the public key. If the key is correct base procedure will continue otherwise an error will be displayed.
+
+![1526148783961](UI7.png)
 
 ## References
 
@@ -208,8 +303,10 @@ If we select the same directory again the application will assume that we want t
 
 [Chromium](https://www.chromium.org)
 
-[hash-files](https://www.npmjs.com/package/hash-files)
+[hash-files - NPM](https://www.npmjs.com/package/hash-files)
 
 [File System Module of Node JS](https://nodejs.org/api/fs.html)
 
 [Node Package Manager](https://www.npmjs.com/)
+
+[crypto-js - NPM](https://www.npmjs.com/package/crypto-js)
