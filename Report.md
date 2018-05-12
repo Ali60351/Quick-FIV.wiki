@@ -150,6 +150,40 @@ After we have selected a directory and application completes its processing the 
 
 ![UI2](UI3.png)
 
+#### Settings Page
+
+The settings page is where the user can select different modes and algorithms and generate a public key pair if he requires one.
+
+![UI4](UI4.png)
+
+### Base Functionality
+
+The basic functionality is split into two parts as told previously. Before a task can be classified we have to wait for the user to select a directory after he presses the `select` button. Then this selected directory is analyzed if it contains a file named `QuickFIV.json` or not. If the file exists then we enter the `Hash Verification` mode and `Hash Generation` mode otherwise.
+
+For the purpose of demonstration we will use a directory named `Test` which contains a single file named `data.txt`.
+
+#### Hash Generation
+
+After we select this directory in the application it uses [File System Module of Node JS](https://nodejs.org/api/fs.html) to read the directory recursively and since in this case our directory doesn't contains a `QuickFIV.json`, it will enter Hash Generation mode. After this we utilize an open source module known as `hash-files` which is available to the public via [Node Package Manager](https://www.npmjs.com/) at [hash-files](https://www.npmjs.com/package/hash-files). Now we configure the module to hash in the user's selected Hashing Algorithm as shown in the UI above. The available choices are `MD5`, `SHA1`, `SHA256` and `SHA512`. In this case we are using the default algorithm which is `SHA1`. For our directory the application will generate a file named `QuickFIV.json` whose contents will be like this.
+
+```javascript
+[
+  {
+    "file": "/data.txt",
+    "md5": "",
+    "sha1": "58d3f35ebda104f0cc7ff419cc946832154581fc",
+    "sha256": "",
+    "sha512": ""
+  }
+]
+```
+
+Since our directory only contained a single file we only have a single object inside the array. The object contains 5 properties as visible. The first one being the `file` property which tell the path of the file relative to the directory selected. The rest 4 properties being the hashes of the file. As in this case we only took the `SHA1` hash, only that property is populated.
+
+#### Hash Verification
+
+If we select the same directory again the application will assume that we want to verify the files present in the directory since it now contains a file named `QuickFIV.json`.
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
@@ -173,3 +207,9 @@ After we have selected a directory and application completes its processing the 
 [Electron](https://electronjs.org)
 
 [Chromium](https://www.chromium.org)
+
+[hash-files](https://www.npmjs.com/package/hash-files)
+
+[File System Module of Node JS](https://nodejs.org/api/fs.html)
+
+[Node Package Manager](https://www.npmjs.com/)
