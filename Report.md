@@ -102,6 +102,20 @@ The first use case in this mode is that we store hashes of all the files in a di
 
 The second use case in this mode is to verify the integrity of all the files in the directory use the previously generated Encrypted JSON File. To do this we first we have to decrypt the JSON File and then compare all the hashes.![secretFlow2](secretFlow2.png)
 
+### Single Public Key Mode
+
+#### Hash Generation
+
+The mode is to be utilized when there are multiple parties that want to share data while making sure that they do not lose file integrity. Let us consider the two parties Alice (A) and Bob (B). Alice wants to send data to Bob and does not wants to go through that hassle of sharing a secret key. In this case all she has to do is that she will encrypt the JSON using her private key and send the data along with the JSON file to Bob.
+
+![publicSingleFlow](publicSingleFlow.png)
+
+#### Hash Verification
+
+Now that Bob has received the data and the JSON file which was encrypted using Alice's Private Key. He needs to have the public key of Alice in order to first decrypt the JSON file and then compare the hashes. The advantage provided by this mode is that Bob can safely assume that the sender of these files was Alice while also making sure no one altered the hashes.
+
+![publicSingleFlow2](publicSingleFlow2.png)
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
