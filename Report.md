@@ -279,6 +279,18 @@ Now after Bob has received the data and the encrypted `QuickFIV.json`, in order 
 
 ![1526148783961](UI7.png)
 
+### Dual Public Key Mode
+
+Now this mode is an extension of the `Single Public Key Mode`. It has the advantage that now the sender can also make sure only the receiver is able to read the contents of the `QuickFIV.json`.
+
+#### Hash Generation
+
+Now is this mode we will utilize an additional Public Key pair. Alice will now provide the application with her Private key and also the Public key of Bob. Now the application after generating the `QuickFIV.json` file will encrypt the file with Alice's Private Key and then Bob's Public Key. After the encryption the file looks like a total disaster. It contains so many special characters that most text editors will not be able to render its content.
+
+#### Hash Verification
+
+After Bob has received the data he now needs to provide the application with his own Private key and Alice's Public key. Now the application will use Node RSA and decrypt the `QuickFIV.json` file twice. First using the Private key of Bob and then using Alice's Public key. If the keys are correct the base procedure will be followed otherwise an error similar to previous case will be displayed.
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
@@ -310,3 +322,5 @@ Now after Bob has received the data and the encrypted `QuickFIV.json`, in order 
 [Node Package Manager](https://www.npmjs.com/)
 
 [crypto-js - NPM](https://www.npmjs.com/package/crypto-js)
+
+[Node RSA - NPM](https://www.npmjs.com/package/node-rsa)
