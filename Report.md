@@ -3,17 +3,17 @@
 
 ## Abstract
 
-Security is a major concern in the modern day and age. A number of defensive techniques are used in order to secure your data from attackers. This project aims to focuses on providing the user with data integrity and non repudiation. It does so by taking hash of all the files inside a folder, storing them inside a JSON (JavaScript Object Notation) file and then encrypting them with public key cryptography. This application has several other modes to provide simpler functionality when the additional security is not required and what required is a faster way to hash all your files. For hash MD5,  SHA1, SHA256 and SHA512 are used and for encryption AES and RSA is utilized. The intention is to make application easily available on all popular operating systems and easily usable.
+Security is a major concern in the modern day and age. A number of defensive techniques are used in order to secure your data from attackers. This project aims to focuses on providing the user with data integrity and non-repudiation. It does so by taking hash of all the files inside a folder, storing them inside a JSON (JavaScript Object Notation) file and then encrypting them with public key cryptography. This application has several other modes to provide simpler functionality when the additional security is not required and what required is a faster way to hash all your files. For hash MD5,  SHA1, SHA256 and SHA512 are used and for encryption AES and RSA is utilized. The intention is to make application easily available on all popular operating systems and easily usable.
 
 ## Introduction
 
-OS (Operating Systems) are the programs which are responsible for the functionality of your computer. At the core of the OS lies a computer program which is responsible for establishing communication between the software and the hardware of your computer known as the kernel. With the help of kernel the OS reads and writes data to your storage drive in form of files. These files on a disk are then organized with the help of directories which may consist of multiple directories or files inside them effectively forming a tree of directories.
+OS (Operating Systems) are the programs which are responsible for the functionality of your computer. At the core of the OS lies a computer program which is responsible for establishing communication between the software and the hardware of your computer known as the kernel. With the help of kernel, the OS reads and writes data to your storage drive in form of files. These files on a disk are then organized with the help of directories which may consist of multiple directories or files inside them effectively forming a tree of directories.
 
 The issue is that these files are susceptible to data corruption due to some hardware issues or forced by a person trying to compromise the integrity of our files. Some examples of data corruption caused without the involvement of a third party possessing ill intent consist of data corruption due to networking issues, removal of removable storage while still being in usage or physical damage to storage drive. These are files also susceptible to undesired data alteration by an attacker, a person who intends to expose, alter, disable, destroy, steal or gain unauthorized access to or make unauthorized use of an Asset.
 
 A simple way to make sure your files did not lose their integrity is to utilize hashing functions. A hash function is a function which maps data of arbitrary size to that of a fixed size. This data of fixed size is known as a Hash. The hashing function always generates the same hash for every instance of same data provided to it.
 
-Now the issue we face with hashes is that they consist of very random combinations of characters. For example the MD5 hash, which is quite an old and vulnerable hash, of the string `12345` is the following:
+Now the issue we face with hashes is that they consist of very random combinations of characters. For example, the MD5 hash, which is quite an old and vulnerable hash, of the string `12345` is the following:
 
 ```
 827CCB0EEA8A706C4C34A16891F84E7B
@@ -21,19 +21,19 @@ Now the issue we face with hashes is that they consist of very random combinatio
 
 Due to its randomization it would not be possible to memorize these hashes and currently used hashes being much larger than length as compared to a MD5 hash further removes any possibility. Thus they are usually stored in files. Now this can be used to detect unintentional corruption of our data which we took the hash of.
 
-With this we solved the issue of detecting unintentional data corruption but an attacker can still easily fool the user. Consider a directory which contains `data.txt` which contains some data and `hash.txt` which contains hash of `data.txt`. Now lets say an attacker wants to modify the contents of `data.txt` while still fooling the user into thinking that has data's integrity has not been compromised. All the attacker now has to do is after he modifies `data.txt` into his desired data he will take hash of `data.txt` and now he places this hash inside `hash.txt`. Now when the user will check for integrity he will think that the data did not lose its integrity when in fact integrity has now been lost.
+With this we solved the issue of detecting unintentional data corruption but an attacker can still easily fool the user. Consider a directory which contains `data.txt` which contains some data and `hash.txt` which contains hash of `data.txt`. Now let's say an attacker wants to modify the contents of `data.txt` while still fooling the user into thinking that has data's integrity has not been compromised. All the attacker now has to do is after he modifies `data.txt` into his desired data he will take hash of `data.txt` and now he places this hash inside `hash.txt`. Now when the user will check for integrity he will think that the data did not lose its integrity when in fact integrity has now been lost.
 
-Now the solution which will utilize to solve this problem in that we will now encrypt the `hash.txt` so that the attacker is not longer able to edit the hash of `data.txt`.
+Now the solution which will utilize to solve this problem in that we will now encrypt the `hash.txt` so that the attacker is no longer able to edit the hash of `data.txt`.
 
 We also encounter another relatively smaller problem if we want to verify the integrity of multiple files which is that it can be a very time exhaustive process to manually take hash of each and every file and then also verify it one at a time.
 
-In order to solve this problem we make use an automated function provided by the application which will recursively traverse the file tree and calculate the hashes of all files existing and keep them inside a JSON file. And then at the time of verification using this JSON file to verify the integrity of all the files consisting inside the directory.
+In order to solve this problem, we make use an automated function provided by the application which will recursively traverse the file tree and calculate the hashes of all files existing and keep them inside a JSON file. And then at the time of verification using this JSON file to verify the integrity of all the files consisting inside the directory.
 
 ## Background
 
-In the current age of technical advancements the most valuable resource is digital data. It is due to this fact that it is very important to ensure the integrity of this digital data. Integrity is the quality of digital data which means that it has not lost its true form. The process used to verify the integrity of a file is know as file verification. The most common form of file verification consists of utilizing hashing functions.
+In the current age of technical advancements, the most valuable resource is digital data. It is due to this fact that it is very important to ensure the integrity of this digital data. Integrity is the quality of digital data which means that it has not lost its true form. The process used to verify the integrity of a file is known as file verification. The most common form of file verification consists of utilizing hashing functions.
 
-Attackers aim to compromise other peoples data in order to get their desired outcome. There are 3 basic types of attackers.
+Attackers aim to compromise other people's data in order to get their desired outcome. There are 3 basic types of attackers.
 
 1. Who do it for fun
 2. Who do it to gain financial advantage
@@ -59,7 +59,7 @@ Encryption is the method by which plain text or any other type of data is  conve
 
 This process is done by utilizing one or more keys and then passing these and the data to encrypt to an encrypting algorithm, known as ciphers, which in turn will give us with encrypted data also known as cipher text.
 
-In order to read this cipher text we now have to reverse encryption, which is also known as decryption. In order to successfully perform decryption we need both the cipher text and the key utilized.
+In order to read this cipher text, we now have to reverse encryption, which is also known as decryption. In order to successfully perform decryption, we need both the cipher text and the key utilized.
 
 There are two major types of ciphers:
 
@@ -120,7 +120,7 @@ This is the most secure mode available in the application. It makes sure that bo
 
 #### Hash Generation
 
-In this use case Alice also want to make sure that receiver of the hashes in no other than Bob himself. In order to achieve this task she will provide the application with the directory which contains the files to hash along with her private key and Bob's Public Key. The application will first encrypt the generated JSON file with Alice's private key and then with Bob's Public key.
+In this use case Alice also want to make sure that receiver of the hashes in no other than Bob himself. In order to achieve this task, she will provide the application with the directory which contains the files to hash along with her private key and Bob's Public Key. The application will first encrypt the generated JSON file with Alice's private key and then with Bob's Public key.
 
 ![publicDualFlow](publicDualFlow.png)
 
@@ -132,7 +132,7 @@ Now Bob has received the encrypted hashes and the data he wants to verify. In or
 
 ## Implementation
 
-This section will go through the different parts of the application and explain how they were implemented. The main language utilized to program this application is [Node JS](https://nodejs.org/en/) which was utilized on top of [Electron](https://electronjs.org). Electron is a very powerful frameworks which utilizes the well known Google Chrome's Open Source version known as [Chromium](https://www.chromium.org) and Node JS and  builds cross platform applications.
+This section will go through the different parts of the application and explain how they were implemented. The main language utilized to program this application is [Node JS](https://nodejs.org/en/) which was utilized on top of [Electron](https://electronjs.org). Electron is a very powerful frameworks which utilizes the well-known Google Chrome's Open Source version known as [Chromium](https://www.chromium.org) and Node JS and  builds cross platform applications.
 
 ### The User Interface
 
@@ -156,9 +156,9 @@ The settings page is where the user can select different modes and algorithms an
 
 ### Base Functionality (Unsecure Mode)
 
-The basic functionality is split into two parts as told previously. Before a task can be classified we have to wait for the user to select a directory after he presses the `select` button. Then this selected directory is analyzed if it contains a file named `QuickFIV.json` or not. If the file exists then we enter the `Hash Verification` mode and `Hash Generation` mode otherwise.
+The basic functionality is split into two parts as told previously. Before a task can be classified we have to wait for the user to select a directory after he presses the `select` button. Then this selected directory is analyzed if it contains a file named `QuickFIV.json` or not. If the file exists, then we enter the `Hash Verification` mode and `Hash Generation` mode otherwise.
 
-For the purpose of demonstration we will use a directory named `Test` which contains a single file named `data.txt`.
+For the purpose of demonstration, we will use a directory named `Test` which contains a single file named `data.txt`.
 
 #### Hash Generation
 
@@ -184,7 +184,7 @@ If we select the same directory again the application will assume that we want t
 
 ![1526149840115](UI8.png)
 
-We can see application is telling that `data.txt` is Corrupted and giving an error next to `new.txt` since it wasn't hashed before. If nothing is disturbed then we see something similar to the window below.
+We can see application is telling that `data.txt` is Corrupted and giving an error next to `new.txt` since it wasn't hashed before. If nothing is disturbed, then we see something similar to the window below.
 
 ![1526150021403](UI9.png)
 
@@ -222,7 +222,7 @@ Like the `Secret Key Mode` this mode also builds upon the `Unsecured Mode` but i
 
 #### Hash Generation
 
-In this case lets say Alice wants to send data to Bob and facilitate Bob in file verification. To achieve this task Alice will supply the application with her Private Key. The application will use Node RSA and the private key and encrypt the `QuickFIV.json`. Now after the encryption the contents of `QuickFIV.json` are no longer readable.
+In this case let's say Alice wants to send data to Bob and facilitate Bob in file verification. To achieve this task Alice will supply the application with her Private Key. The application will use Node RSA and the private key and encrypt the `QuickFIV.json`. Now after the encryption the contents of `QuickFIV.json` are no longer readable.
 
 ```
 3431 3333 2035 6636 3120 6562 6666 2063
@@ -279,7 +279,7 @@ In this case lets say Alice wants to send data to Bob and facilitate Bob in file
 
 #### Hash Verification
 
-Now after Bob has received the data and the encrypted `QuickFIV.json`, in order to verify his files he need to supply the application with Public Key of Alice. After that the application will use Node RSA to decrypt the file against the public key. If the key is correct base procedure will continue otherwise an error will be displayed.
+Now after Bob has received the data and the encrypted `QuickFIV.json`, in order to verify his files, he need to supply the application with Public Key of Alice. After that the application will use Node RSA to decrypt the file against the public key. If the key is correct base procedure will continue otherwise an error will be displayed.
 
 ![1526148783961](UI7.png)
 
@@ -315,7 +315,7 @@ The advantage of Native System Dialogs is that they are usually faster and do no
 
 ### JSON Verification
 
-In order to gracefully keep the application it is necessary not to try any JSON actions on something that is not our desired JSON file. First we make sure that the data we are trying to read is in fact a JSON file. We do this simply by executing the following code.
+In order to gracefully keep the application, it is necessary not to try any JSON actions on something that is not our desired JSON file. First we make sure that the data we are trying to read is in fact a JSON file. We do this simply by executing the following code.
 
 ```javascript
 try 
@@ -426,7 +426,7 @@ npm install -g bozon
 
 #### Windows Build
 
-To package for windows you have to first clone the repository and then after entering the directory use
+To package for Windows, you have to first clone the repository and then after entering the directory use
 
 ```
 yarn
@@ -477,7 +477,7 @@ Now we can simply install the app by double clicking `QuickFIV Setup 0.1.0.exe`.
 
 #### Linux Build
 
-To package for Linux you have to first clone the repository and then after entering the directory use
+To package for Linux, you have to first clone the repository and then after entering the directory use
 
 ```
 yarn
@@ -1211,7 +1211,7 @@ First we will check if all the hashing functions work properly. For these test w
 
 #### MD5
 
-First we go inside the application's `Settings` page and set the algorithm to `MD5` and then go back to `Home` page and select our `Test` folder. As a result we get a `QuickFIV.json` which contains the following text.
+First we go inside the application's `Settings` page and set the algorithm to `MD5` and then go back to `Home` page and select our `Test` folder. As a result, we get a `QuickFIV.json` which contains the following text.
 
 ```javascript
 [
@@ -1339,7 +1339,7 @@ Hashes were generated properly and verification had no errors either.
 
 ### Secret Key Mode
 
-Is this tests we will verify if the `Secure Key Mode` is working properly or not. The expected result is to get an encrypted `QuickFIV.json` after selected the `test` folder and then being able to properly verify the files after entering the correct secret key. For this test the password we use will be `password`. After selecting the directory we get `QuickFIV.json` with this text inside it. The algorithm used for these test in the default one, which is `SHA1`.
+Is this tests we will verify if the `Secure Key Mode` is working properly or not. The expected result is to get an encrypted `QuickFIV.json` after selected the `test` folder and then being able to properly verify the files after entering the correct secret key. For this test the password we use will be `password`. After selecting the directory, we get `QuickFIV.json` with this text inside it. The algorithm used for these test in the default one, which is `SHA1`.
 
 ```
 U2FsdGVkX1+mJqqPPzgcGVJjS8G7zcTB9MV9pzOoVxlzzsAY87HAnA35PGw7R/R1VBnVPAW1zVrNSfYPedDNRsQj9vzPgGCUiTVTDTDrbZBoarokSEN3YSZjn7Zy5/Npy8jTy3yugpzTr1ZlrOTaifDiOFLxng1RQCceGX+2BBGS0EVnvgMj8JTRAaMfl9B3yDE1QkSoLSfXaEPw+bBKi+jUAbRGN6uwkCZmav2acFPPJ65YT6qVE901T20XK8FXgx28kE1kcUNx2H9aHb8oi1VwKcKzQjj5XrXXP1c/jFSqJEOJ3DyDB/44vyenfORMYkdr6Elfy8CpdE8cspJJ4sJjHui1HYK0pyRzH+0d2PrJgXb/0WyBBbfwfF8dR/DYuM4xU7dVEsSAHYUeJEDUEAkRmnmNceEMSPcMFVTaG2gsAb80kPYmuiIDYn7fwlRDsGJ4bRyD9OaMxdDLWFJpGE3CRGTqd4ahZ+nkFUDCqP4=
@@ -1490,11 +1490,11 @@ Depending upon your use case this application can facilitate the hashing procedu
 
 [Hash function - Wikipedia](https://en.wikipedia.org/wiki/Hash_function)
 
-[MD5 Hash Generator](https://passwordsgenerator.net/md5-hash-generator/)
+[Cryptographic hash function - Wikipedia](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
 
 [JSON Introduction - W3Schools](https://www.w3schools.com/js/js_json_intro.asp)
 
-[Cryptographic hash function - Wikipedia](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
+[MD5 Hash Generator](https://passwordsgenerator.net/md5-hash-generator/)
 
 [Encryption - Search Security](https://searchsecurity.techtarget.com/definition/encryption)
 
@@ -1506,20 +1506,26 @@ Depending upon your use case this application can facilitate the hashing procedu
 
 [Electron](https://electronjs.org)
 
-[Chromium](https://www.chromium.org)
+[Dialogs - Electron](https://github.com/electron/electron/blob/master/docs/api/dialog.md)
 
-[hash-files - NPM](https://www.npmjs.com/package/hash-files)
+[Chromium](https://www.chromium.org)
 
 [File System Module of Node JS](https://nodejs.org/api/fs.html)
 
 [Node Package Manager](https://www.npmjs.com/)
 
+[Yarn](https://yarnpkg.com/en/)
+
+[hash-files - NPM](https://www.npmjs.com/package/hash-files)
+
 [crypto-js - NPM](https://www.npmjs.com/package/crypto-js)
 
-[Node RSA - NPM](https://www.npmjs.com/package/node-rsa)
-
-[Dialogs - Electron](https://github.com/electron/electron/blob/master/docs/api/dialog.md)
+[node-rsa - NPM](https://www.npmjs.com/package/node-rsa)
 
 [upath - NPM](https://www.npmjs.com/package/upath)
 
+[is-my-json-valid - NPM](https://www.npmjs.com/package/is-my-json-valid)
+
 [Bozon - Github](https://github.com/railsware/bozon)
+
+[Quick FIV - Appveyor](https://ci.appveyor.com/project/Ali60351/quick-fiv)
