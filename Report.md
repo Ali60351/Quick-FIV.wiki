@@ -132,6 +132,24 @@ Now Bob has received the encrypted hashes and the data he wants to verify. In or
 
 ![publicDualFlow2](publicDualFlow2.png)
 
+## Implementation
+
+This section will go through the different parts of the application and explain how they were implemented. The main language utilized to program this application is [Node JS](https://nodejs.org/en/) which was utilized on top of [Electron](https://electronjs.org). Electron is a very powerful frameworks which utilizes the well known Google Chrome's Open Source version known as [Chromium](https://www.chromium.org) and Node JS and  builds cross platform applications.
+
+### The User Interface
+
+The first thing the user looks at when he opens the application is the user interface. This user interface is implemented using Material UI Framework called [Veutify](https://vuetifyjs.com/en/) and JS Framework [Vue.js](https://vuejs.org).
+
+#### Home Page
+
+The home page consists of a `Select` button and a table which is used to display data later on. The below image shows us how the application looks when no work has been done.
+
+![UI1](UI1.png)
+
+After we have selected a directory and application completes its processing the table gets populated and the a notification telling the user that the operation is completed is shown.![UI3](UI3.png)
+
+![UI2](UI2.png)
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
@@ -145,3 +163,13 @@ Now Bob has received the encrypted hashes and the data he wants to verify. In or
 [Cryptographic hash function - Wikipedia](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
 
 [Encryption - Search Security](https://searchsecurity.techtarget.com/definition/encryption)
+
+[Veutify Material UI Framework](https://vuetifyjs.com/en/)
+
+[Vue.js JS Framework](https://vuejs.org)
+
+[Node JS](https://nodejs.org/en/)
+
+[Electron](https://electronjs.org)
+
+[Chromium](https://www.chromium.org)
