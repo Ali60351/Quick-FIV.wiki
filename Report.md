@@ -1478,6 +1478,12 @@ _Simple Markdown won't be able to handle the text, thus I instead posted an imag
 
 Then we attempt to verify this folder by providing the private key from the second pair and then providing the public key from the first pair. As expected the verification succeeds so this test is cleared too.
 
+## Conclusion
+
+People seem to not realize how important some data can prove to be and how easily files can be modified by attackers and you shall never realize what they did. In order to make sure we can verify our files we need to use some method to ensure their integrity. The most common method to do so being hashing. It is also make sure to keep these hashes safe so that an attacker cannot fool you into misunderstanding the integrity of files. Since we generate so much data every day we need some way to automate the hash generation too.
+
+Depending upon your use case this application can facilitate the hashing procedure while providing desired level of security.
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
