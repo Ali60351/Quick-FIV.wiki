@@ -182,7 +182,13 @@ Since our directory only contained a single file we only have a single object in
 
 #### Hash Verification
 
-If we select the same directory again the application will assume that we want to verify the files present in the directory since it now contains a file named `QuickFIV.json`. Now just like the other mode this mode will also utilize `hash-files` and `Node File System Module` and gather the hashes of the files inside the directory. Now it will compare this computed hash to the ones stored in the `QuickFIV.json` and tell if they are same or not.
+If we select the same directory again the application will assume that we want to verify the files present in the directory since it now contains a file named `QuickFIV.json`. Now just like the other mode this mode will also utilize `hash-files` and `Node File System Module` and gather the hashes of the files inside the directory. Now it will compare this computed hash to the ones stored in the `QuickFIV.json` and tell if they are same or not. In order to demonstrate how errors are handles in basic procedure I edited the contents of `data.txt` and added a new file named `new.txt` after the hash was computed.
+
+![1526149840115](UI8.png)
+
+We can see application is telling that `data.txt` is Corrupted and giving an error next to `new.txt` since it wasn't hashed before. If nothing is disturbed then we see something similar to the window below.
+
+![1526150021403](UI9.png)
 
 ### Secret Key Mode
 
