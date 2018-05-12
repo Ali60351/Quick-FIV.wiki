@@ -116,6 +116,22 @@ Now that Bob has received the data and the JSON file which was encrypted using A
 
 ![publicSingleFlow2](publicSingleFlow2.png)
 
+### Dual Private Key Mode
+
+This is the most secure mode available in the application. It makes sure that both parties know who will be receiving and sending the data.
+
+#### Hash Generation
+
+In this use case Alice also want to make sure that receiver of the hashes in no other than Bob himself. In order to achieve this task she will provide the application with the directory which contains the files to hash along with her private key and Bob's Public Key. The application will first encrypt the generated JSON file with Alice's private key and then with Bob's Public key.
+
+![publicDualFlow](publicDualFlow.png)
+
+#### Hash Verification
+
+Now Bob has received the encrypted hashes and the data he wants to verify. In order to verify then files he first needs to decrypt is hashes. In order to do this Bob has to provide the application with his Private key and Alice's Public key. The application will first decrypt the hashes using Bob's private key and then decrypt the result using Alice's Public key. Then this decrypted JSON file will be used to verify the files.
+
+![publicDualFlow2](publicDualFlow2.png)
+
 ## References
 
 [Attack (computing) - Wikipedia](https://en.wikipedia.org/wiki/Attack_(computing))
