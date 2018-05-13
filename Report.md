@@ -1537,6 +1537,36 @@ _Simple Markdown won't be able to handle the text, thus I instead posted an imag
 
 Then we attempt to verify this folder by providing the private key from the second pair and then providing the public key from the first pair. As expected the verification succeeds so this test is cleared too.
 
+---
+
+_Now we shall compare this application to the ones already available on the internet_
+
+---
+
+### Similar Solutions
+
+#### MD5sums
+
+[MD5sums](http://www.pc-tools.net/win32/md5sums/) is one of the most commonly available hashing application on the internet. Like our application it can read multiple files and take their hash but it cannot read files recursively, thus only reading files at zero depth of file tree. Also it lacks support for other algorithms and security features. It has a CLI as seen below.
+
+![1526169476343](UI16.png)
+
+#### md5deep
+
+[md5deep](http://md5deep.sourceforge.net/) is an advanced form of `MD5sums`. It supports multiple algorithm now and also supports recursive operations. It can also provide time estimation which our application currently doesn't. It lacks the encryption support which our application provides. This one also has a CLI like `MD5sums`.
+
+#### QuickSFV
+
+[QuickSFV](www.quicksfv.org/) uses SFV algorithm and has a GUI in contrast to the previous two options. Despite using a GUI it looks quite outdated visually. It also lacks encryption support. Is only available for Windows.
+
+![Image result for quicksfv](UI17.png)
+
+#### ComputeHash
+
+ [ComputeHash](http://www.subisoft.net/ComputeHash.aspx) is also a GUI tool. It only supports a single file at a time. It lacks encryption features of our application and only supports Windows.
+
+![ComputeHash](UI18.png) 
+
 ## Conclusion
 
 People seem to not realize how important some data can prove to be and how easily files can be modified by attackers and you shall never realize what they did. In order to make sure we can verify our files we need to use some method to ensure their integrity. The most common method to do so being hashing. It is also make sure to keep these hashes safe so that an attacker cannot fool you into misunderstanding the integrity of files. Since we generate so much data every day we need some way to automate the hash generation too.
