@@ -55,6 +55,11 @@
   - [Public Key Generation](#public-key-generation)
   - [Single Public Key Mode](#single-public-key-mode-2)
   - [Dual Public Key Mode](#dual-public-key-mode-1)
+  - [Similar Solutions](#similar-solutions)
+    - [MD5sums](#md5sums)
+    - [md5deep](#md5deep)
+    - [QuickSFV](#quicksfv)
+    - [ComputeHash](#computehash)
 - [Conclusion](#conclusion)
 - [References](#references)
 
